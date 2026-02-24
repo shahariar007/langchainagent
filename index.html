@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Admin Panel</title>
+</head>
+<body>
+
+<h2>AI Database Assistant</h2>
+
+<input type="text" id="command" placeholder="Type your command..." />
+<button onclick="sendCommand()">Send</button>
+
+<pre id="result"></pre>
+
+<script>
+async function sendCommand() {
+    const message = document.getElementById("command").value;
+
+    const response = await fetch("http://127.0.0.1:8000/ask", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message })
+    });
+
+    const data = await response.json();
+    document.getElementById("result").innerText = data.response;
+}
+</script>
+
+</body>
+</html>
